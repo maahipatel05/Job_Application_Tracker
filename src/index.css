@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme - Rich slate foundation */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Status Colors - Vibrant yet sophisticated */
+    --status-wishlist: 199 89% 48%;
+    --status-wishlist-bg: 199 89% 15%;
+    --status-applied: 38 92% 50%;
+    --status-applied-bg: 38 92% 15%;
+    --status-interview: 271 81% 56%;
+    --status-interview-bg: 271 81% 15%;
+    --status-offer: 142 71% 45%;
+    --status-offer-bg: 142 71% 15%;
+    --status-rejected: 0 84% 60%;
+    --status-rejected-bg: 0 84% 15%;
+
+    /* Priority Colors */
+    --priority-high: 0 84% 60%;
+    --priority-medium: 38 92% 50%;
+    --priority-low: 142 71% 45%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%), hsl(271 81% 56%));
+    --gradient-card: linear-gradient(180deg, hsl(222 47% 10%), hsl(222 47% 8%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(199 89% 48% / 0.15), transparent 70%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(222 47% 9%), hsl(222 47% 6%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(222 47% 4% / 0.5);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 4% / 0.5), 0 2px 4px -2px hsl(222 47% 4% / 0.5);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 4% / 0.5), 0 4px 6px -4px hsl(222 47% 4% / 0.5);
+    --shadow-glow: 0 0 30px hsl(199 89% 48% / 0.2);
+    --shadow-card: 0 4px 20px hsl(222 47% 4% / 0.4);
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 14%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-outfit antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .glass-hover {
+    @apply hover:bg-card/90 hover:border-border/70 transition-all duration-200;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-[hsl(271_81%_56%)] bg-clip-text text-transparent;
+  }
+
+  .glow {
+    @apply relative;
+  }
+
+  .glow::before {
+    content: '';
+    @apply absolute inset-0 -z-10 blur-xl opacity-50;
+    background: var(--gradient-glow);
+  }
+
+  /* Status badges */
+  .status-wishlist {
+    @apply bg-[hsl(var(--status-wishlist-bg))] text-[hsl(var(--status-wishlist))] border border-[hsl(var(--status-wishlist)/0.3)];
+  }
+
+  .status-applied {
+    @apply bg-[hsl(var(--status-applied-bg))] text-[hsl(var(--status-applied))] border border-[hsl(var(--status-applied)/0.3)];
+  }
+
+  .status-interview {
+    @apply bg-[hsl(var(--status-interview-bg))] text-[hsl(var(--status-interview))] border border-[hsl(var(--status-interview)/0.3)];
+  }
+
+  .status-offer {
+    @apply bg-[hsl(var(--status-offer-bg))] text-[hsl(var(--status-offer))] border border-[hsl(var(--status-offer)/0.3)];
+  }
+
+  .status-rejected {
+    @apply bg-[hsl(var(--status-rejected-bg))] text-[hsl(var(--status-rejected))] border border-[hsl(var(--status-rejected)/0.3)];
+  }
+
+  /* Priority indicators */
+  .priority-high {
+    @apply bg-[hsl(var(--priority-high))] shadow-[0_0_8px_hsl(var(--priority-high)/0.5)];
+  }
+
+  .priority-medium {
+    @apply bg-[hsl(var(--priority-medium))] shadow-[0_0_8px_hsl(var(--priority-medium)/0.5)];
+  }
+
+  .priority-low {
+    @apply bg-[hsl(var(--priority-low))] shadow-[0_0_8px_hsl(var(--priority-low)/0.5)];
+  }
+
+  /* Kanban card animations */
+  .kanban-card {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .kanban-card:hover {
+    @apply -translate-y-0.5 shadow-lg;
+  }
+
+  .kanban-card.dragging {
+    @apply shadow-glow scale-[1.02] rotate-1 z-50;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes pulseSubtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
